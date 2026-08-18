@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!--
+Keeps the Telegram listener alive on macOS. Install:
+  cp launchd/com.iceberg.listener.plist ~/Library/LaunchAgents/
+  # edit the two /Users/YOU paths below first
+  launchctl load ~/Library/LaunchAgents/com.iceberg.listener.plist
+Linux equivalent: a systemd user service with Restart=always.
+-->
+<plist version="1.0">
+<dict>
+  <key>Label</key><string>com.iceberg.listener</string>
+  <key>ProgramArguments</key>
+  <array>
+    <string>/bin/bash</string>
+    <string>/Users/YOU/my-context/bin/telegram-listener.sh</string>
+  </array>
+  <key>RunAtLoad</key><true/>
+  <key>KeepAlive</key><true/>
+  <key>StandardOutPath</key><string>/Users/YOU/Library/Logs/iceberg-listener.log</string>
+  <key>StandardErrorPath</key><string>/Users/YOU/Library/Logs/iceberg-listener.log</string>
+</dict>
+</plist>

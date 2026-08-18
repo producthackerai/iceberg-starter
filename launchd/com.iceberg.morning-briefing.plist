@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!--
+Example proactive job: a 7:00am briefing, every day. The agent decides WHAT to
+say; launchd decides WHEN. The one-liner below runs a headless session that
+reads your context repo and sends you a Telegram message itself (give it the
+send command in the prompt, or have it write to a file your listener flushes).
+
+Principle: silent-when-clean. Prompt the agent to say NOTHING when there is
+nothing worth saying — a daily "all quiet" trains you to ignore it.
+-->
+<plist version="1.0">
+<dict>
+  <key>Label</key><string>com.iceberg.morning-briefing</string>
+  <key>ProgramArguments</key>
+  <array>
+    <string>/bin/bash</string>
+    <string>-c</string>
+    <string>cd /Users/YOU/my-context/context &amp;&amp; claude -p "$(cat 08-systems/briefing-prompt.md)" --max-turns 30</string>
+  </array>
+  <key>StartCalendarInterval</key>
+  <dict>
+    <key>Hour</key><integer>7</integer>
+    <key>Minute</key><integer>0</integer>
+  </dict>
+  <key>StandardOutPath</key><string>/Users/YOU/Library/Logs/iceberg-briefing.log</string>
+  <key>StandardErrorPath</key><string>/Users/YOU/Library/Logs/iceberg-briefing.log</string>
+</dict>
+</plist>
